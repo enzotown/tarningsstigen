@@ -22,6 +22,9 @@
   var errs = [];
   window.__errs = errs;
 
+  // Skolappar's snippet (kotten.js from skolappar.org) counts rounds for class mode; nothing else is sent.
+  var report = function (name, value) { if (window.skolappar) window.skolappar.event(name, value); };
+
   var COL = {
     sky1: '#cfe8f2', sky2: '#f3ecd8',
     cream: '#fffaf3', ink: '#4a3f39', muted: '#8a7a6d',
@@ -629,6 +632,7 @@
     G.fas = 'slag'; G.pos = 0; G.need = 0; G.moved = 0; G.d1 = 0; G.d2 = 0;
     G.rolling = false; G.rollT = 0; G.hop = null; G.klarT = 0; G.stars = 0;
     G.gnistor = []; G.flyg = []; G.tid = 0; G.sagt = 0; G.autoNasta = null;
+    report('round_start'); // a walk along the ten stones begins
     say(igen ? 'Nu går vi igen!' : 'Slå tärningen!', true);
   }
 
@@ -664,6 +668,7 @@
     if (G.fas === 'slag') {
       if (G.tid > 0.6) {
         say('Slå tärningen först!', true);
+        report('hint');
         G.skak = 1; G.tid = 0;
       }
       return;
@@ -701,7 +706,7 @@
 
   function nastaRunda() {
     G.hop = null;
-    if (G.pos >= N) { tillFest(); return; }
+    if (G.pos >= N) { report('round_done', 100); tillFest(); return; } // the picnic blanket is reached
     G.fas = 'slag'; G.need = 0; G.moved = 0; G.d1 = 0; G.d2 = 0;
     G.tid = 0; G.sagt = 0;
     say('Slå tärningen!');

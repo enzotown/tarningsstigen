@@ -1,4 +1,4 @@
-const CACHE = 'kotten-tarningsstigen-v6';
+const CACHE = 'kotten-tarningsstigen-v7';
 const ASSETS = ["index.html", "app.js", "kotten.js", "kotten/hej-utan.svg", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png", "icon-512.png",
   "ljud/lines.js", "ljud/rosten.js",
